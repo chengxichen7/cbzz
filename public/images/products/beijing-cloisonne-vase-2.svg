@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#eaf1f1"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#161f21"/><stop offset="1" stop-color="#0d0c0a"/></linearGradient></defs>
 <rect width="800" height="800" fill="url(#g)"/>
-<ellipse cx="400" cy="610" rx="260" ry="26" fill="#000" fill-opacity=".06"/>
+<ellipse cx="400" cy="610" rx="260" ry="26" fill="#000" fill-opacity=".45"/>
 <g transform="translate(400 400) scale(1.18) rotate(-6) translate(-400 -400)"><path d="M360 220h80v40c0 30 90 60 90 170s-50 150-130 150-130-40-130-150 90-140 90-170z" fill="#1b8a8f"/><rect x="350" y="210" width="100" height="18" rx="4" fill="#c9a440"/><rect x="330" y="570" width="140" height="16" rx="4" fill="#c9a440"/><g fill="none" stroke="#c9a440" stroke-width="4"><circle cx="400" cy="440" r="55"/><path d="M345 440c20-30 90-30 110 0M345 440c20 30 90 30 110 0"/></g><circle cx="400" cy="440" r="18" fill="#c8553d"/></g>
-<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#000" fill-opacity=".25">PLACEHOLDER IMAGE</text>
+<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#f1ebdf" fill-opacity=".25">PLACEHOLDER IMAGE</text>
 </svg>

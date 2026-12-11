@@ -6,6 +6,8 @@ import { getCategory, getProduct, products } from "@/data/products";
 import { AddToCart } from "@/components/AddToCart";
 import { ProductGallery } from "@/components/ProductGallery";
 import { ProductGrid } from "@/components/ProductCard";
+import { ProductViewer } from "@/components/ProductViewer";
+import { Reveal } from "@/components/Reveal";
 import { Stars } from "@/components/Stars";
 import { formatMoney, toDecimalString } from "@/lib/format";
 
@@ -60,97 +62,104 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     }),
   };
 
+  const accordion = "flex cursor-pointer list-none items-center justify-between text-[11px] tracking-[0.2em] text-paper uppercase";
+
   return (
     <div className="container-page py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
-        <Link href="/shop" className="hover:text-ink">
+      <nav aria-label="Breadcrumb" className="mb-10 text-[11px] tracking-[0.15em] text-muted uppercase">
+        <Link href="/shop" className="hover:text-gold">
           Shop
         </Link>
         {category && (
           <>
             {" / "}
-            <Link href={`/collections/${category.slug}`} className="hover:text-ink">
+            <Link href={`/collections/${category.slug}`} className="hover:text-gold">
               {category.name}
             </Link>
           </>
         )}
         {" / "}
-        <span className="text-ink">{product.name}</span>
+        <span className="text-paper-2">{product.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <ProductGallery images={product.images} name={product.name} />
+      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+        <div className="space-y-4">
+          {product.model ? (
+            <div className="relative aspect-square border border-line bg-ink-2">
+              <ProductViewer src={product.model} poster={product.images[0]} name={product.name} />
+              <p className="pointer-events-none absolute bottom-4 left-4 text-[10px] tracking-[0.2em] text-muted uppercase">
+                Drag to rotate · Scroll to zoom
+              </p>
+            </div>
+          ) : null}
+          <ProductGallery images={product.images} name={product.name} />
+        </div>
 
-        <div className="lg:py-4">
-          {product.badge && (
-            <span className="mb-4 inline-block rounded-full bg-sand px-3 py-1 text-xs font-semibold">
-              {product.badge}
-            </span>
-          )}
-          <h1 className="font-serif text-4xl font-semibold md:text-5xl">{product.name}</h1>
+        <div className="lg:py-6">
           {product.heritage && (
-            <p className="mt-2 text-sm text-muted">
-              <span lang="zh-CN" className="text-base text-accent">
+            <p className="eyebrow">
+              <span lang="zh-CN" className="mr-3 text-base tracking-normal normal-case">
                 {product.heritage.chineseName}
-              </span>{" "}
-              · {product.heritage.origin}
+              </span>
+              {product.heritage.origin}
             </p>
           )}
+          <h1 className="display mt-5 text-4xl text-paper md:text-[3.4rem]">{product.name}</h1>
           {product.rating && (
-            <div className="mt-3">
+            <div className="mt-4">
               <Stars rating={product.rating.average} count={product.rating.count} />
             </div>
           )}
-          <p className="mt-5 text-lg text-muted">{product.shortDescription}</p>
+          <p className="mt-6 text-lg leading-relaxed text-paper-2">{product.shortDescription}</p>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <AddToCart product={product} />
           </div>
 
-          <ul className="mt-8 grid gap-3 rounded-2xl bg-white p-5 text-sm ring-1 ring-stone/60 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-4 border-y border-line py-6 text-sm sm:grid-cols-3">
             <li>
-              <p className="font-semibold">Free shipping</p>
+              <p className="text-paper">Free shipping</p>
               <p className="text-muted">on orders {formatMoney(site.shipping.freeThreshold)}+</p>
             </li>
             <li>
-              <p className="font-semibold">Ships fast</p>
-              <p className="text-muted">in {site.shipping.processingDays}</p>
+              <p className="text-paper">Ships in {site.shipping.processingDays}</p>
+              <p className="text-muted">insured &amp; tracked</p>
             </li>
             <li>
-              <p className="font-semibold">Easy returns</p>
-              <p className="text-muted">within {site.returnWindowDays} days</p>
+              <p className="text-paper">{site.returnWindowDays}-day returns</p>
+              <p className="text-muted">no questions asked</p>
             </li>
           </ul>
 
-          <div className="mt-10 divide-y divide-stone/70 border-y border-stone/70">
-            <details open className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-                Description <span className="transition group-open:rotate-45">+</span>
+          <div className="divide-y divide-line">
+            <details open className="group py-6">
+              <summary className={accordion}>
+                Description <span className="text-gold transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed text-muted">{product.description}</p>
+              <p className="mt-4 leading-relaxed text-paper-2">{product.description}</p>
             </details>
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-                Details <span className="transition group-open:rotate-45">+</span>
+            <details className="group py-6">
+              <summary className={accordion}>
+                Details <span className="text-gold transition group-open:rotate-45">+</span>
               </summary>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-paper-2">
                 {product.features.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
             </details>
-            <details className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
-                Shipping & returns <span className="transition group-open:rotate-45">+</span>
+            <details className="group py-6">
+              <summary className={accordion}>
+                Shipping &amp; returns <span className="text-gold transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-muted">
-                Orders ship in {site.shipping.processingDays} and arrive in {site.shipping.deliveryEstimate}.
-                Returns accepted within {site.returnWindowDays} days.{" "}
-                <Link href="/policies/shipping" className="underline">
+              <p className="mt-4 text-paper-2">
+                Orders ship in {site.shipping.processingDays} and arrive in {site.shipping.deliveryEstimate}. Returns
+                accepted within {site.returnWindowDays} days.{" "}
+                <Link href="/policies/shipping" className="text-gold underline-offset-4 hover:underline">
                   Learn more
                 </Link>
               </p>
@@ -160,35 +169,37 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </div>
 
       {product.heritage && (
-        <section className="mt-20 overflow-hidden rounded-3xl bg-brand text-white">
-          <div className="grid gap-8 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-14">
+        <Reveal as="section" className="mt-28 border border-line bg-ink-2">
+          <div className="grid gap-10 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-16">
             <p
               lang="zh-CN"
-              className="font-serif text-5xl leading-tight text-white/90 md:max-w-[8em] md:text-6xl"
+              className="display text-6xl leading-none text-gold md:max-w-[7em] md:text-7xl"
               aria-hidden
             >
               {product.heritage.chineseName.replace(/（.*）/, "")}
             </p>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">The craft</p>
-              <h2 className="mt-2 font-serif text-3xl font-semibold">
+              <p className="eyebrow">The craft</p>
+              <h2 className="display mt-3 text-4xl text-paper">
                 {product.heritage.pinyin}{" "}
                 <span lang="zh-CN" className="sr-only">
                   {product.heritage.chineseName}
                 </span>
               </h2>
-              <p className="mt-1 text-sm text-white/70">
+              <p className="mt-2 text-sm text-muted">
                 {product.heritage.origin} · {product.heritage.listing}
               </p>
-              <p className="mt-5 max-w-2xl leading-relaxed text-white/85">{product.heritage.story}</p>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper-2">{product.heritage.story}</p>
             </div>
           </div>
-        </section>
+        </Reveal>
       )}
 
       {related.length > 0 && (
-        <section className="mt-24">
-          <h2 className="mb-8 font-serif text-3xl font-semibold">You may also like</h2>
+        <section className="mt-28">
+          <Reveal className="mb-12">
+            <p className="eyebrow">You may also like</p>
+          </Reveal>
           <ProductGrid products={related} />
         </section>
       )}

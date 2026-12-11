@@ -17,7 +17,7 @@ export default async function PolicyPage({ params }: PageProps<"/policies/[slug]
   if (!policy) notFound();
   return (
     <article className="container-page prose-policy max-w-3xl py-16">
-      <h1 className="font-serif text-4xl font-semibold md:text-5xl">{policy.title}</h1>
+      <h1 className="display text-4xl font-semibold md:text-5xl">{policy.title}</h1>
       <div className="mt-8">{policy.body}</div>
     </article>
   );

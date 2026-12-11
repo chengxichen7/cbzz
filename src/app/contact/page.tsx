@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="container-page max-w-3xl py-16">
-      <h1 className="font-serif text-4xl font-semibold md:text-5xl">We&apos;re here to help</h1>
+      <h1 className="display text-4xl font-semibold md:text-5xl">We&apos;re here to help</h1>
       <p className="mt-4 text-lg text-muted">
         Our team answers every email within one business day (Mon–Fri). Many questions are already answered in our{" "}
         <Link href="/faq" className="underline">
@@ -22,12 +22,12 @@ export default function ContactPage() {
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
         <a
           href={`mailto:${site.supportEmail}`}
-          className="rounded-3xl bg-white p-8 ring-1 ring-stone/60 transition hover:ring-ink"
+          className="rounded-none bg-ink-2 p-8 ring-1 ring-line transition hover:ring-ink"
         >
           <p className="font-semibold">Email us</p>
           <p className="mt-2 text-muted">{site.supportEmail}</p>
         </a>
-        <Link href="/policies/returns" className="rounded-3xl bg-white p-8 ring-1 ring-stone/60 transition hover:ring-ink">
+        <Link href="/policies/returns" className="rounded-none bg-ink-2 p-8 ring-1 ring-line transition hover:ring-ink">
           <p className="font-semibold">Start a return</p>
           <p className="mt-2 text-muted">{site.returnWindowDays}-day hassle-free returns</p>
         </Link>

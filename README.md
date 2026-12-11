@@ -16,6 +16,13 @@
 | 邮件订阅 | 页脚订阅框，可转发到 Klaviyo / Mailchimp 等 |
 | 响应式 | 手机端菜单、移动端布局 |
 
+## 视觉风格与 3D
+
+- 深色「夜间博物馆」风格：墨黑底、宣纸色文字、金线点缀，朱砂红和青瓷绿是仅有的两个彩色。调色在 `src/app/globals.css` 顶部的 `@theme`。
+- 首页 3D 是用代码生成的龙泉青瓷茶碗（`src/components/HeroScene.tsx`，Three.js + React Three Fiber），不需要模型文件，会随鼠标轻微转动。想换成真实产品模型，把 `<Bowl />` 换成加载 .glb 即可。
+- 商品页支持可拖动旋转的 3D 查看器：把 `.glb` 文件放到 `public/models/`，在商品里加 `model: "/models/xxx.glb"`，页面会自动显示（基于 Google model-viewer）。模型来源：手机 App（Polycam、Luma AI）扫描实物，或请建模师制作。
+- 滚动渐显动画在 `src/components/Reveal.tsx`，系统开启「减少动态效果」时自动关闭。
+
 ## 本地运行
 
 **最简单：** 下载代码后，Windows 双击 `start-windows.bat`，Mac 双击 `start-mac.command`（Mac 提示无法打开时：右键 → 打开）。脚本会自动安装 Node.js（如缺少）和依赖，然后打开 http://localhost:3000 。

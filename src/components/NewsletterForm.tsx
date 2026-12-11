@@ -18,7 +18,7 @@ export function NewsletterForm() {
   }
 
   if (status === "done") {
-    return <p className="mt-5 text-sm font-medium text-brand">Thanks! Check your inbox for your welcome code.</p>;
+    return <p className="mt-5 text-sm font-medium text-gold">Thanks! Check your inbox for your welcome code.</p>;
   }
 
   return (
@@ -32,9 +32,9 @@ export function NewsletterForm() {
         type="email"
         required
         placeholder="you@example.com"
-        className="min-w-0 flex-1 rounded-full border border-stone bg-white px-4 py-2.5 text-sm outline-none focus:border-brand"
+        className="min-w-0 flex-1 rounded-none border border-line bg-ink-2 px-4 py-2.5 text-sm outline-none focus:border-gold"
       />
-      <button className="btn btn-primary !px-5 !py-2.5" disabled={status === "loading"}>
+      <button className="btn btn-primary !min-h-0 !px-5 !py-2.5" disabled={status === "loading"}>
         Subscribe
       </button>
       {status === "error" && <p className="sr-only" role="alert">Something went wrong.</p>}

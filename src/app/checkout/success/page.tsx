@@ -14,10 +14,10 @@ export default function SuccessPage({ searchParams }: PageProps<"/checkout/succe
   return (
     <div className="container-page max-w-2xl py-24 text-center">
       <ClearCart />
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand text-2xl text-white">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-none bg-gold text-2xl text-ink">
         ✓
       </div>
-      <h1 className="mt-8 font-serif text-4xl font-semibold">Thank you for your order!</h1>
+      <h1 className="mt-8 display text-4xl font-semibold">Thank you for your order!</h1>
       <Suspense fallback={<p className="mt-4 text-muted">Confirming your payment…</p>}>
         <OrderDetails searchParams={searchParams} />
       </Suspense>
@@ -54,7 +54,7 @@ async function OrderDetails({ searchParams }: { searchParams: PageProps<"/checko
     <p className="mt-4 text-muted">
       {email ? (
         <>
-          A confirmation has been sent to <strong className="text-ink">{email}</strong>.
+          A confirmation has been sent to <strong className="text-paper">{email}</strong>.
         </>
       ) : (
         "A confirmation email is on its way."
@@ -62,7 +62,7 @@ async function OrderDetails({ searchParams }: { searchParams: PageProps<"/checko
       {reference && (
         <>
           <br />
-          Order reference: <strong className="text-ink">{reference}</strong>
+          Order reference: <strong className="text-paper">{reference}</strong>
         </>
       )}
     </p>

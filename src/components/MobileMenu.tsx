@@ -28,7 +28,7 @@ export function MobileMenu() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-sand"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-none hover:bg-ink-3"
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
       >
@@ -39,10 +39,10 @@ export function MobileMenu() {
       {open && (
         <nav
           aria-label="Mobile"
-          className="fixed inset-x-0 top-[6.25rem] z-50 h-[calc(100dvh-6.25rem)] overflow-y-auto flex flex-col gap-1 bg-cream px-5 py-6"
+          className="fixed inset-x-0 top-[6.75rem] z-50 h-[calc(100dvh-6.75rem)] overflow-y-auto flex flex-col gap-1 bg-ink px-5 py-6"
         >
           {site.nav.map((item) => (
-            <Link key={item.href} href={item.href} className="border-b border-stone/60 py-4 font-serif text-2xl">
+            <Link key={item.href} href={item.href} className="border-b border-line py-4 display text-2xl">
               {item.label}
             </Link>
           ))}

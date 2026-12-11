@@ -15,12 +15,12 @@ export default function AboutPage() {
     <>
       <section className="container-page py-16 text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Our artisans</p>
-        <h1 className="mx-auto mt-4 max-w-3xl font-serif text-4xl font-semibold md:text-6xl">
+        <h1 className="mx-auto mt-4 max-w-3xl display text-4xl font-semibold md:text-6xl">
           Every piece carries centuries of skill, and the hands that keep it alive.
         </h1>
       </section>
       <div className="container-page">
-        <div className="relative aspect-[16/7] overflow-hidden rounded-3xl bg-sand">
+        <div className="relative aspect-[16/7] overflow-hidden rounded-none bg-ink-2">
           <Image src="/images/about.svg" alt="" fill priority sizes="100vw" className="object-cover" />
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function AboutPage() {
           },
         ].map((b) => (
           <div key={b.title}>
-            <h2 className="font-serif text-2xl font-semibold">{b.title}</h2>
+            <h2 className="display text-2xl font-semibold">{b.title}</h2>
             <p className="mt-3 leading-relaxed text-muted">{b.body}</p>
           </div>
         ))}

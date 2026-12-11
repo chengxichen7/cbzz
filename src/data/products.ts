@@ -11,6 +11,8 @@
 export type Category = {
   slug: string;
   name: string;
+  /** Two-character Chinese label shown on category cards */
+  chineseName: string;
   description: string;
 };
 
@@ -35,6 +37,8 @@ export type Product = {
   description: string;
   features: string[];
   images: string[];
+  /** Optional .glb for the interactive 3D viewer, e.g. "/models/bowl.glb" */
+  model?: string;
   variants?: Variant[];
   badge?: string;
   /** Only add a rating once you have real reviews (it is shown in Google results). */
@@ -53,21 +57,25 @@ export type Product = {
 export const categories: Category[] = [
   {
     slug: "textiles",
+    chineseName: "刺绣",
     name: "Embroidery & Textiles",
     description: "Silk embroidery, indigo batik and resist-dyed cloth, made by hand.",
   },
   {
     slug: "ceramics",
+    chineseName: "瓷器",
     name: "Porcelain & Tea Ware",
     description: "Wheel-thrown, kiln-fired pieces from China's great ceramic towns.",
   },
   {
     slug: "paper",
+    chineseName: "纸竹",
     name: "Paper & Bamboo",
     description: "Hand-cut paper art and oil-paper umbrellas on bamboo frames.",
   },
   {
     slug: "metalwork",
+    chineseName: "珐琅",
     name: "Cloisonné",
     description: "Copper and enamel worked by hand in the Beijing cloisonné tradition.",
   },

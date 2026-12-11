@@ -14,7 +14,7 @@ export function CollectionLayout({
   const list = active === "all" ? products : products.filter((p) => p.category === active);
   return (
     <div className="container-page py-14">
-      <h1 className="font-serif text-4xl font-semibold md:text-5xl">{title}</h1>
+      <h1 className="display text-4xl font-semibold md:text-5xl">{title}</h1>
       <p className="mt-3 max-w-xl text-muted">{description}</p>
       <nav aria-label="Categories" className="mt-8 flex flex-wrap gap-2 text-sm">
         {[{ slug: "all", name: "All" }, ...categories].map((c) => (
@@ -22,8 +22,8 @@ export function CollectionLayout({
             key={c.slug}
             href={c.slug === "all" ? "/shop" : `/collections/${c.slug}`}
             aria-current={c.slug === active ? "page" : undefined}
-            className={`rounded-full border px-4 py-2 ${
-              c.slug === active ? "border-ink bg-ink text-white" : "border-stone bg-white hover:border-ink"
+            className={`rounded-none border px-4 py-2 ${
+              c.slug === active ? "border-paper bg-paper text-ink" : "border-line bg-ink-2 hover:border-gold"
             }`}
           >
             {c.name}

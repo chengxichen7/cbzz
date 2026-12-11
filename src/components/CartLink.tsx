@@ -8,7 +8,7 @@ export function CartLink() {
   return (
     <Link
       href="/cart"
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-sand"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-none hover:bg-ink-3"
       aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
@@ -16,7 +16,7 @@ export function CartLink() {
         <path d="M9 7a3 3 0 0 1 6 0" />
       </svg>
       {count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-white">
+        <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-none bg-gold px-1 text-[11px] font-bold text-ink">
           {count}
         </span>
       )}

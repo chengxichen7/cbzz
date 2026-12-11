@@ -67,8 +67,8 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <h1 className="font-serif text-4xl font-semibold md:text-5xl">Frequently asked questions</h1>
-      <div className="mt-10 divide-y divide-stone/70 border-y border-stone/70">
+      <h1 className="display text-4xl font-semibold md:text-5xl">Frequently asked questions</h1>
+      <div className="mt-10 divide-y divide-line border-y border-line">
         {faqs.map((f) => (
           <details key={f.q} className="group py-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">

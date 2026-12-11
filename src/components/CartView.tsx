@@ -54,8 +54,8 @@ export function CartView() {
 
   if (lines.length === 0) {
     return (
-      <div className="rounded-3xl bg-sand/70 px-6 py-20 text-center">
-        <p className="font-serif text-2xl">Your cart is empty</p>
+      <div className="rounded-none bg-ink-2 px-6 py-20 text-center">
+        <p className="display text-2xl">Your cart is empty</p>
         <p className="mt-2 text-muted">Find something you&apos;ll love.</p>
         <Link href="/shop" className="btn btn-primary mt-8">
           Continue shopping
@@ -66,10 +66,10 @@ export function CartView() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
-      <ul className="divide-y divide-stone/70 border-y border-stone/70">
+      <ul className="divide-y divide-line border-y border-line">
         {lines.map(({ item, product, variant, unitPrice, lineTotal }) => (
           <li key={item.key} className="flex gap-4 py-6">
-            <Link href={`/products/${product.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-28 sm:w-28">
+            <Link href={`/products/${product.slug}`} className="relative h-24 w-24 shrink-0 overflow-hidden rounded-none bg-ink-2 sm:h-28 sm:w-28">
               <Image src={product.images[0]} alt={product.name} fill sizes="112px" className="object-cover" />
             </Link>
             <div className="flex flex-1 flex-col justify-between gap-2 sm:flex-row">
@@ -81,7 +81,7 @@ export function CartView() {
                 <p className="mt-1 text-sm text-muted">{formatMoney(unitPrice)}</p>
               </div>
               <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:justify-between">
-                <div className="flex items-center rounded-full border border-stone bg-white text-sm">
+                <div className="flex items-center rounded-none border border-line bg-ink-2 text-sm">
                   <button
                     type="button"
                     className="h-9 w-9"
@@ -104,7 +104,7 @@ export function CartView() {
                 <button
                   type="button"
                   onClick={() => cart.remove(item.key)}
-                  className="text-xs text-muted underline hover:text-ink"
+                  className="text-xs text-muted underline hover:text-gold"
                 >
                   Remove
                 </button>
@@ -114,18 +114,18 @@ export function CartView() {
         ))}
       </ul>
 
-      <aside className="h-fit space-y-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone/60 lg:sticky lg:top-32">
+      <aside className="h-fit space-y-5 rounded-none bg-ink-2 p-6  ring-1 ring-line lg:sticky lg:top-32">
         <div>
           {remaining > 0 ? (
             <p className="text-sm">
               You&apos;re <strong>{formatMoney(remaining)}</strong> away from free shipping.
             </p>
           ) : (
-            <p className="text-sm font-medium text-brand">You&apos;ve unlocked free shipping!</p>
+            <p className="text-sm font-medium text-gold">You&apos;ve unlocked free shipping!</p>
           )}
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sand">
+          <div className="mt-2 h-1.5 overflow-hidden rounded-none bg-ink-2">
             <div
-              className="h-full rounded-full bg-brand transition-all"
+              className="h-full rounded-none bg-gold transition-all"
               style={{ width: `${Math.min(100, (subtotal / site.shipping.freeThreshold) * 100)}%` }}
             />
           </div>
@@ -140,7 +140,7 @@ export function CartView() {
             <dt className="text-muted">Shipping</dt>
             <dd className="tabular-nums">{shipping === 0 ? "Free" : formatMoney(shipping)}</dd>
           </div>
-          <div className="flex justify-between border-t border-stone/70 pt-3 text-base font-semibold">
+          <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
             <dt>Total</dt>
             <dd className="tabular-nums">{formatMoney(total)}</dd>
           </div>
@@ -161,12 +161,12 @@ export function CartView() {
         <PayPalCheckout items={payload} onError={setError} />
 
         {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="rounded-none border border-cinnabar/60 bg-cinnabar/10 px-4 py-3 text-sm text-paper">
             {error}
           </p>
         )}
 
-        <ul className="space-y-1.5 border-t border-stone/70 pt-4 text-xs text-muted">
+        <ul className="space-y-1.5 border-t border-line pt-4 text-xs text-muted">
           <li>🔒 Secure, encrypted checkout</li>
           <li>↩︎ {site.returnWindowDays}-day hassle-free returns</li>
           <li>📦 Ships in {site.shipping.processingDays}</li>

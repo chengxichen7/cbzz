@@ -8,16 +8,16 @@ const out = join(process.cwd(), "public", "images", "products");
 mkdirSync(out, { recursive: true });
 
 const items = [
-  ["suzhou-silk-embroidery-koi", "#f1e9df", "#c8553d", "embroidery"],
-  ["miao-indigo-batik-table-runner", "#e4e8ee", "#1f3a5f", "batik"],
-  ["nantong-blue-calico-scarf", "#e6ebf0", "#2b4c7e", "calico"],
-  ["jingdezhen-blue-white-tea-cups", "#eef0f3", "#2a4f8f", "cups"],
-  ["longquan-celadon-tea-bowl", "#e9efe8", "#8fb3a0", "bowl"],
-  ["jian-ware-tenmoku-tea-bowl", "#ece6df", "#3b2a22", "jian"],
-  ["chinese-paper-cut-art", "#f4ece2", "#b3261e", "papercut"],
-  ["fenshui-oil-paper-umbrella", "#f3ebe0", "#c0392b", "umbrella"],
-  ["beijing-cloisonne-vase", "#eaf1f1", "#1b8a8f", "vase"],
-  ["cloisonne-bangle", "#efece4", "#1b8a8f", "bangle"],
+  ["suzhou-silk-embroidery-koi", "#2a2219", "#c8553d", "embroidery"],
+  ["miao-indigo-batik-table-runner", "#171c26", "#3f6ea8", "batik"],
+  ["nantong-blue-calico-scarf", "#181e28", "#4a79b8", "calico"],
+  ["jingdezhen-blue-white-tea-cups", "#1a1d24", "#2a4f8f", "cups"],
+  ["longquan-celadon-tea-bowl", "#1a221d", "#8fb3a0", "bowl"],
+  ["jian-ware-tenmoku-tea-bowl", "#221a14", "#4a3328", "jian"],
+  ["chinese-paper-cut-art", "#261a16", "#b3261e", "papercut"],
+  ["fenshui-oil-paper-umbrella", "#261c16", "#c0392b", "umbrella"],
+  ["beijing-cloisonne-vase", "#161f21", "#1b8a8f", "vase"],
+  ["cloisonne-bangle", "#1f1d17", "#1b8a8f", "bangle"],
 ];
 
 const shapes = {
@@ -36,11 +36,11 @@ const shapes = {
 for (const [slug, bg, accent, shape] of items) {
   for (const [i, angle] of [[1, 0], [2, 1]]) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<defs><linearGradient id="g" x1="0" y1="${angle}" x2="1" y2="${1 - angle}"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="${angle}" x2="1" y2="${1 - angle}"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#0d0c0a"/></linearGradient></defs>
 <rect width="800" height="800" fill="url(#g)"/>
-<ellipse cx="400" cy="${i === 1 ? 600 : 610}" rx="${i === 1 ? 230 : 260}" ry="26" fill="#000" fill-opacity=".06"/>
+<ellipse cx="400" cy="${i === 1 ? 600 : 610}" rx="${i === 1 ? 230 : 260}" ry="26" fill="#000" fill-opacity=".45"/>
 <g transform="${i === 2 ? "translate(400 400) scale(1.18) rotate(-6) translate(-400 -400)" : ""}">${shapes[shape](accent)}</g>
-<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#000" fill-opacity=".25">PLACEHOLDER IMAGE</text>
+<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#f1ebdf" fill-opacity=".25">PLACEHOLDER IMAGE</text>
 </svg>`;
     writeFileSync(join(out, `${slug}-${i}.svg`), svg);
   }
@@ -52,8 +52,8 @@ mkdirSync(imgDir, { recursive: true });
 const hero = (name, a, b) =>
   writeFileSync(
     join(imgDir, name),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#h)"/><circle cx="1180" cy="420" r="260" fill="#fff" fill-opacity=".18"/><rect x="980" y="560" width="420" height="260" rx="30" fill="#fff" fill-opacity=".14"/><circle cx="300" cy="860" r="180" fill="#000" fill-opacity=".05"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#h)"/><circle cx="1180" cy="420" r="260" fill="#c9a553" fill-opacity=".12"/><rect x="980" y="560" width="420" height="260" rx="30" fill="#8fb3a0" fill-opacity=".1"/><circle cx="300" cy="860" r="180" fill="#000" fill-opacity=".05"/></svg>`,
   );
 hero("hero.svg", "#e8d9c4", "#a8322d");
-hero("about.svg", "#1f3a5f", "#e7dfd2");
+hero("about.svg", "#1f2a24", "#3b2e22");
 console.log("Placeholders written to", out);

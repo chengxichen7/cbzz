@@ -7,7 +7,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
   const [active, setActive] = useState(0);
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-square overflow-hidden rounded-3xl bg-sand">
+      <div className="relative aspect-square overflow-hidden rounded-none bg-ink-2">
         <Image
           src={images[active]}
           alt={`${name} — image ${active + 1} of ${images.length}`}
@@ -24,8 +24,8 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               key={src}
               type="button"
               onClick={() => setActive(i)}
-              className={`relative aspect-square overflow-hidden rounded-xl border-2 bg-sand ${
-                i === active ? "border-ink" : "border-transparent"
+              className={`relative aspect-square overflow-hidden rounded-none border-2 bg-ink-2 ${
+                i === active ? "border-gold" : "border-transparent"
               }`}
               aria-label={`Show image ${i + 1}`}
               aria-current={i === active}

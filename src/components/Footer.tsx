@@ -32,23 +32,23 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-stone/60 bg-sand/60">
-      <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]">
+    <footer className="mt-32 border-t border-line bg-ink-2">
+      <div className="container-page grid gap-14 py-20 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
-          <p className="font-serif text-2xl font-semibold">{site.name}</p>
-          <p className="mt-3 text-sm text-muted">
+          <p className="display text-3xl text-paper">{site.name}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
             Stories from the workshops, new pieces, and 10% off your first order.
           </p>
           <NewsletterForm />
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {columns.map((col) => (
             <div key={col.title}>
-              <p className="text-sm font-semibold">{col.title}</p>
-              <ul className="mt-4 space-y-3 text-sm text-muted">
+              <p className="eyebrow">{col.title}</p>
+              <ul className="mt-5 space-y-3 text-sm text-paper-2">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="hover:text-ink">
+                    <Link href={l.href} className="transition hover:text-gold">
                       {l.label}
                     </Link>
                   </li>
@@ -58,14 +58,14 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="border-t border-stone/60">
+      <div className="border-t border-line">
         <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-xs text-muted sm:flex-row">
           <p>
             © <CopyrightYear /> {site.name}. All rights reserved.
           </p>
-          <div className="flex gap-5">
+          <div className="flex gap-6 tracking-[0.15em] uppercase">
             {Object.entries(site.social).map(([name, href]) => (
-              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-ink">
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="transition hover:text-gold">
                 {name}
               </a>
             ))}
@@ -87,7 +87,7 @@ function PaymentIcons() {
   return (
     <ul className="flex flex-wrap gap-2" aria-label="Accepted payment methods">
       {marks.map((m) => (
-        <li key={m} className="rounded border border-stone bg-white px-2 py-1 text-[10px] font-semibold text-ink/70">
+        <li key={m} className="border border-line px-2 py-1 text-[10px] font-medium text-paper-2">
           {m}
         </li>
       ))}

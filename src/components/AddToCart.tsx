@@ -46,8 +46,8 @@ export function AddToCart({ product }: { product: Product }) {
                   disabled={disabled}
                   onClick={() => setVariantId(v.id)}
                   aria-pressed={v.id === variantId}
-                  className={`rounded-full border px-4 py-2 text-sm transition ${
-                    v.id === variantId ? "border-ink bg-ink text-white" : "border-stone bg-white hover:border-ink"
+                  className={`rounded-none border px-4 py-2 text-sm transition ${
+                    v.id === variantId ? "border-paper bg-paper text-ink" : "border-line bg-ink-2 hover:border-gold"
                   } ${disabled ? "cursor-not-allowed line-through opacity-40" : ""}`}
                 >
                   {v.name}
@@ -59,7 +59,7 @@ export function AddToCart({ product }: { product: Product }) {
       )}
 
       <div className="flex gap-3">
-        <div className="flex items-center rounded-full border border-stone bg-white">
+        <div className="flex items-center rounded-none border border-line bg-ink-2">
           <button
             type="button"
             className="h-12 w-11 text-lg"
@@ -86,7 +86,7 @@ export function AddToCart({ product }: { product: Product }) {
       </div>
 
       {added && (
-        <div role="status" className="flex items-center justify-between rounded-xl bg-brand/10 px-4 py-3 text-sm">
+        <div role="status" className="flex items-center justify-between rounded-none bg-gold/10 px-4 py-3 text-sm">
           <span>Added to your cart ✓</span>
           <Link href="/cart" className="font-semibold underline">
             View cart & checkout
