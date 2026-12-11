@@ -18,6 +18,10 @@
 
 ## 本地运行
 
+**最简单：** 下载代码后，Windows 双击 `start-windows.bat`，Mac 双击 `start-mac.command`（Mac 提示无法打开时：右键 → 打开）。脚本会自动安装 Node.js（如缺少）和依赖，然后打开 http://localhost:3000 。
+
+手动方式：
+
 ```bash
 npm install
 cp .env.example .env.local   # 填写密钥（不填也能跑，只是付款按钮会提示未配置）
