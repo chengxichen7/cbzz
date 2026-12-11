@@ -8,7 +8,7 @@ export function Stars({ rating, count, size = 14 }: { rating: number; count?: nu
             <svg key={i} width={size} height={size} viewBox="0 0 20 20" aria-hidden>
               <defs>
                 <linearGradient id={`s${i}-${fill}`}>
-                  <stop offset={fill} stopColor="#b5653b" />
+                  <stop offset={fill} stopColor="#a8322d" />
                   <stop offset={fill} stopColor="#d9cfbf" />
                 </linearGradient>
               </defs>

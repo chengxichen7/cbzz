@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/config/site";
+import { categories } from "@/data/products";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 const columns = [
@@ -7,9 +8,7 @@ const columns = [
     title: "Shop",
     links: [
       { label: "Shop All", href: "/shop" },
-      { label: "Home", href: "/collections/home" },
-      { label: "Kitchen", href: "/collections/kitchen" },
-      { label: "Carry", href: "/collections/carry" },
+      ...categories.map((c) => ({ label: c.name, href: `/collections/${c.slug}` })),
     ],
   },
   {
@@ -24,7 +23,7 @@ const columns = [
   {
     title: "Company",
     links: [
-      { label: "Our Story", href: "/about" },
+      { label: "Our Artisans", href: "/about" },
       { label: "Privacy Policy", href: "/policies/privacy" },
       { label: "Terms of Service", href: "/policies/terms" },
     ],
@@ -38,7 +37,7 @@ export function Footer() {
         <div className="max-w-sm">
           <p className="font-serif text-2xl font-semibold">{site.name}</p>
           <p className="mt-3 text-sm text-muted">
-            Join our list for early access to new drops and 10% off your first order.
+            Stories from the workshops, new pieces, and 10% off your first order.
           </p>
           <NewsletterForm />
         </div>

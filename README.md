@@ -1,6 +1,6 @@
-# Harbor & Pine — 跨境电商独立站模板
+# Lantern & Loom — 中国非遗手工艺品独立站
 
-面向欧美市场的英文 DTC 独立站，基于 **Next.js 16 + Tailwind CSS 4**，支持 **Stripe**（信用卡 / Apple Pay / Google Pay）和 **PayPal** 收款。不需要数据库，可以免费部署到 Vercel。
+面向欧美市场的英文 DTC 独立站，主营中国非物质文化遗产手工艺品（苏绣、苗族蜡染、南通蓝印花布、景德镇瓷器、龙泉青瓷、建盏、剪纸、油纸伞、景泰蓝），基于 **Next.js 16 + Tailwind CSS 4**，支持 **Stripe**（信用卡 / Apple Pay / Google Pay）和 **PayPal** 收款。不需要数据库，可以免费部署到 Vercel。
 
 > 品牌名、商品、图片、评价、政策文本目前都是**占位内容**，上线前要换成你自己的。
 
@@ -27,7 +27,9 @@ npm run dev                  # 打开 http://localhost:3000
 ## 改成你自己的店（按顺序）
 
 1. **品牌和规则**：`src/config/site.ts` —— 店名、域名、客服邮箱、运费（默认满 $59 包邮，否则 $6.99）、可配送国家、退货天数、导航、社媒链接。
-2. **商品**：`src/data/products.ts` —— 价格单位是**美分**（`8900` = $89.00）。`variants` 是规格，可单独设价格或标记 `inStock: false`。
+2. **商品**：`src/data/products.ts` —— 价格单位是**美分**（`8900` = $89.00）。`variants` 是规格，可单独设价格或标记 `inStock: false`。`heritage` 字段是商品页底部的「The Craft」工艺故事（中文名、拼音、产地、非遗级别、故事）。
+   - 工艺介绍是真实的非遗项目，但商品、价格、尺寸是占位的。**只写你能证明的内容**：比如「非遗传承人亲手制作」「Made in Jingdezhen」，在美国受 FTC 广告真实性规定约束，要有供货商凭证或传承人证书。
+   - 有真实评价后再填 `rating`（会出现在 Google 搜索结果里，不能编）。
 3. **商品图**：放到 `public/images/products/`，在商品里写 `"/images/products/xxx.jpg"`。建议 1:1 方图、至少 1200×1200。换完后可删除占位 SVG 和 `scripts/generate-placeholders.mjs`。首页大图在 `public/images/hero.svg`、`about.svg`。
 4. **文案**：首页 `src/app/page.tsx`（标语、卖点、**评价是假的，务必换成真实评价或删除**）、关于我们 `src/app/about/page.tsx`。
 5. **政策页**：`src/data/policies.tsx` —— 替换所有 `[方括号]`（公司名、地址、退款时效、适用法律等）。Stripe、PayPal 和 Google Merchant Center 审核都会看这些页面。
@@ -56,6 +58,7 @@ npm run dev                  # 打开 http://localhost:3000
 
 ## 上线前检查清单
 
+- [ ] 易碎品（瓷器、建盏、装裱作品）包装测试过，运费按实际重量/体积核算
 - [ ] 所有占位内容已替换：店名、商品、图片、评价、关于我们、政策页 `[方括号]`
 - [ ] `site.ts` 里客服邮箱是真实可收信的（建议用域名邮箱，如 Zoho / Google Workspace）
 - [ ] Stripe、PayPal 都已切换到 Live 并各做一笔真实小额订单测试、再退款

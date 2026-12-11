@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ece6df"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<ellipse cx="400" cy="610" rx="260" ry="26" fill="#000" fill-opacity=".06"/>
+<g transform="translate(400 400) scale(1.18) rotate(-6) translate(-400 -400)"><path d="M230 370h340c0 120-70 190-170 190s-170-70-170-190z" fill="#3b2a22"/><ellipse cx="400" cy="370" rx="170" ry="30" fill="#2a1d17"/><g stroke="#b07a4a" stroke-width="2" opacity=".7"><path d="M250 385 l8 120"/><path d="M272 385 l7 120"/><path d="M294 385 l6 120"/><path d="M316 385 l5 120"/><path d="M338 385 l4 120"/><path d="M360 385 l3 120"/><path d="M382 385 l2 120"/><path d="M404 385 l1 120"/><path d="M426 385 l0 120"/><path d="M448 385 l-1 120"/><path d="M470 385 l-2 120"/><path d="M492 385 l-3 120"/><path d="M514 385 l-4 120"/><path d="M536 385 l-5 120"/></g><path d="M230 370c10-12 330-12 340 0" stroke="#7a4a2a" stroke-width="6" fill="none"/><rect x="355" y="555" width="90" height="20" rx="5" fill="#8a6a55"/></g>
+<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#000" fill-opacity=".25">PLACEHOLDER IMAGE</text>
+</svg>

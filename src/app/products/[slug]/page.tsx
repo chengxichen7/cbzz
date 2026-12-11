@@ -92,6 +92,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </span>
           )}
           <h1 className="font-serif text-4xl font-semibold md:text-5xl">{product.name}</h1>
+          {product.heritage && (
+            <p className="mt-2 text-sm text-muted">
+              <span lang="zh-CN" className="text-base text-accent">
+                {product.heritage.chineseName}
+              </span>{" "}
+              · {product.heritage.origin}
+            </p>
+          )}
           {product.rating && (
             <div className="mt-3">
               <Stars rating={product.rating.average} count={product.rating.count} />
@@ -150,6 +158,33 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
         </div>
       </div>
+
+      {product.heritage && (
+        <section className="mt-20 overflow-hidden rounded-3xl bg-brand text-white">
+          <div className="grid gap-8 p-8 md:grid-cols-[auto_1fr] md:items-center md:p-14">
+            <p
+              lang="zh-CN"
+              className="font-serif text-5xl leading-tight text-white/90 md:max-w-[8em] md:text-6xl"
+              aria-hidden
+            >
+              {product.heritage.chineseName.replace(/（.*）/, "")}
+            </p>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">The craft</p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold">
+                {product.heritage.pinyin}{" "}
+                <span lang="zh-CN" className="sr-only">
+                  {product.heritage.chineseName}
+                </span>
+              </h2>
+              <p className="mt-1 text-sm text-white/70">
+                {product.heritage.origin} · {product.heritage.listing}
+              </p>
+              <p className="mt-5 max-w-2xl leading-relaxed text-white/85">{product.heritage.story}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-24">

@@ -6,9 +6,9 @@
   --color-stone: #d9cfbf;
   --color-ink: #1f1d1a;
   --color-muted: #6b645a;
-  --color-brand: #3f5543;
-  --color-brand-dark: #2f4133;
-  --color-accent: #b5653b;
+  --color-brand: #1f3a5f;
+  --color-brand-dark: #152a46;
+  --color-accent: #a8322d;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }

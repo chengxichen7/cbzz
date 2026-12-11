@@ -10,6 +10,18 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    q: "Are your products really handmade?",
+    a: "Yes. Every piece is made by hand by artisans practicing a traditional craft, so expect small variations in color, glaze and pattern. That's what makes each one unique.",
+  },
+  {
+    q: "What is intangible cultural heritage?",
+    a: "It's how UNESCO and the Chinese government recognize living traditions, such as skills, crafts and customs, that communities pass down through generations. Each product page tells you about its craft and where it comes from.",
+  },
+  {
+    q: "How are fragile items packed?",
+    a: "Porcelain, ceramics and framed pieces are wrapped and double-boxed. If anything arrives broken, email us a photo within 7 days and we'll send a replacement or a full refund.",
+  },
+  {
     q: "How long does shipping take?",
     a: `Orders are processed in ${site.shipping.processingDays} and typically arrive in ${site.shipping.deliveryEstimate}. You'll receive a tracking link by email once your order ships.`,
   },

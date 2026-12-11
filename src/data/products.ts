@@ -1,5 +1,6 @@
 /**
  * Product catalog — placeholder products. Replace with your own.
+ * 商品目录：中国非遗手工艺品（占位数据）。
  * 商品目录（占位数据）。价格单位为「美分」，例如 3400 = $34.00。
  * 图片放在 public/images/products/ 下，路径写成 "/images/products/xxx.jpg"。
  *
@@ -36,194 +37,298 @@ export type Product = {
   images: string[];
   variants?: Variant[];
   badge?: string;
+  /** Only add a rating once you have real reviews (it is shown in Google results). */
   rating?: { average: number; count: number };
+  /** The heritage craft behind the product, shown in "The Craft" section. */
+  heritage?: {
+    chineseName: string;
+    pinyin: string;
+    origin: string;
+    listing: string;
+    story: string;
+  };
   featured?: boolean;
 };
 
 export const categories: Category[] = [
   {
-    slug: "home",
-    name: "Home",
-    description: "Calm, natural pieces that make every room feel considered.",
+    slug: "textiles",
+    name: "Embroidery & Textiles",
+    description: "Silk embroidery, indigo batik and resist-dyed cloth, made by hand.",
   },
   {
-    slug: "kitchen",
-    name: "Kitchen",
-    description: "Hard-working tools for people who love to cook and host.",
+    slug: "ceramics",
+    name: "Porcelain & Tea Ware",
+    description: "Wheel-thrown, kiln-fired pieces from China's great ceramic towns.",
   },
   {
-    slug: "carry",
-    name: "Carry",
-    description: "Everyday carry built to last — and look better with age.",
+    slug: "paper",
+    name: "Paper & Bamboo",
+    description: "Hand-cut paper art and oil-paper umbrellas on bamboo frames.",
+  },
+  {
+    slug: "metalwork",
+    name: "Cloisonné",
+    description: "Copper and enamel worked by hand in the Beijing cloisonné tradition.",
   },
 ];
 
+/*
+ * Placeholder catalog of Chinese intangible cultural heritage (非遗) crafts.
+ * 下面的工艺介绍是真实的非遗项目，但商品、价格、尺寸都是占位数据。
+ * 上线前请按你真实合作的工坊/传承人修改：只写你能证明的产地和工艺
+ * （例如「非遗传承人亲手制作」需要有依据，否则不要写）。
+ */
 export const products: Product[] = [
   {
-    id: "hp-001",
-    slug: "linen-throw-blanket",
-    name: "Stonewashed Linen Throw",
-    category: "home",
-    price: 8900,
-    compareAtPrice: 11900,
-    shortDescription: "Breathable European flax, softened by a long stonewash.",
+    id: "lh-001",
+    slug: "suzhou-silk-embroidery-koi",
+    name: "Suzhou Silk Embroidery — Koi & Lotus",
+    category: "textiles",
+    price: 28900,
+    shortDescription: "Hand-embroidered silk panel from Suzhou, framed and ready to hang.",
     description:
-      "Our throw is woven from 100% European flax linen and stonewashed for a lived-in softness from day one. Light enough for summer evenings, cozy enough for layering in winter — and it only gets softer with every wash.",
+      "Suzhou embroidery is known for stitches so fine the work reads like a painting. Each strand of silk is split into finer filaments and laid down by hand, shading the koi's scales and the lotus petals in dozens of tones. A single panel takes the embroiderer several weeks to complete.",
     features: [
-      "100% European flax linen",
-      '51" × 67" (130 × 170 cm)',
-      "Machine washable, tumble dry low",
-      "OEKO-TEX® certified dyes",
+      "Silk thread on silk ground, embroidered by hand",
+      "Made in Suzhou, Jiangsu",
+      "Comes in a solid-wood frame, ready to hang",
+      "Each piece is unique; small variations are part of the craft",
     ],
-    images: ["/images/products/linen-throw-blanket-1.svg", "/images/products/linen-throw-blanket-2.svg"],
+    images: ["/images/products/suzhou-silk-embroidery-koi-1.svg", "/images/products/suzhou-silk-embroidery-koi-2.svg"],
     variants: [
-      { id: "oat", name: "Oat" },
-      { id: "sage", name: "Sage" },
-      { id: "charcoal", name: "Charcoal" },
+      { id: "8in", name: '8" round frame' },
+      { id: "12in", name: '12" round frame', price: 45900 },
+    ],
+    badge: "Signature",
+    heritage: {
+      chineseName: "苏绣",
+      pinyin: "Sū xiù",
+      origin: "Suzhou, Jiangsu",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Embroidery has been practiced around Suzhou for more than two thousand years. It is one of China's four great embroidery traditions, prized for its fine stitches and soft, even shading.",
+    },
+    featured: true,
+  },
+  {
+    id: "lh-002",
+    slug: "miao-indigo-batik-table-runner",
+    name: "Miao Indigo Batik Table Runner",
+    category: "textiles",
+    price: 7900,
+    shortDescription: "Hand-drawn beeswax patterns, dyed in natural indigo in Guizhou.",
+    description:
+      "Miao artisans in Guizhou draw each pattern freehand with molten beeswax and a small copper knife, then dip the cotton again and again in fermented indigo. When the wax is boiled away, the design appears in white against deep blue, with the fine crackle lines that mark real hand-made batik.",
+    features: [
+      "Handwoven cotton, natural plant indigo",
+      '14" × 72" (35 × 183 cm)',
+      "Hand wash cold, separately; indigo may soften over time",
+    ],
+    images: ["/images/products/miao-indigo-batik-table-runner-1.svg", "/images/products/miao-indigo-batik-table-runner-2.svg"],
+    heritage: {
+      chineseName: "苗族蜡染",
+      pinyin: "Miáozú làrǎn",
+      origin: "Danzhai, Guizhou",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "For Miao communities, batik patterns record family history and myth: butterflies, birds, fish and spirals are passed from mother to daughter and drawn from memory, never from a template.",
+    },
+    featured: true,
+  },
+  {
+    id: "lh-003",
+    slug: "nantong-blue-calico-scarf",
+    name: "Nantong Blue Calico Scarf",
+    category: "textiles",
+    price: 5900,
+    shortDescription: "Soft cotton printed by hand with a paste-resist stencil.",
+    description:
+      "A paste of soybean and lime is pressed through a hand-cut stencil onto the cloth, which is then dyed in indigo. Where the paste sat, the cotton stays white, leaving the crisp floral patterns that have decorated homes in the Yangtze delta for centuries.",
+    features: ["100% cotton", '27" × 70" (70 × 180 cm)', "Indigo resist-dyed by hand"],
+    images: ["/images/products/nantong-blue-calico-scarf-1.svg", "/images/products/nantong-blue-calico-scarf-2.svg"],
+    heritage: {
+      chineseName: "南通蓝印花布",
+      pinyin: "Nántōng lán yìnhuābù",
+      origin: "Nantong, Jiangsu",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Blue calico was once everyday cloth for quilts, aprons and bundles in rural Jiangsu. A few workshops in Nantong still cut the stencils and mix the resist paste by hand.",
+    },
+  },
+  {
+    id: "lh-004",
+    slug: "jingdezhen-blue-white-tea-cups",
+    name: "Jingdezhen Blue & White Tea Cups, Set of 2",
+    category: "ceramics",
+    price: 6800,
+    shortDescription: "Hand-painted cobalt on thin, translucent porcelain.",
+    description:
+      "Thrown on the wheel in Jingdezhen, then painted freehand in cobalt blue before glazing and firing at high temperature. The porcelain is thin enough to glow when you hold it up to the light, and every brushstroke is a little different.",
+    features: ["Set of 2 · 3.4 oz (100 ml) each", "Hand-painted underglaze cobalt", "Dishwasher safe; not for microwave"],
+    images: ["/images/products/jingdezhen-blue-white-tea-cups-1.svg", "/images/products/jingdezhen-blue-white-tea-cups-2.svg"],
+    variants: [
+      { id: "lotus", name: "Lotus scroll" },
+      { id: "landscape", name: "Mountain landscape" },
     ],
     badge: "Best Seller",
-    rating: { average: 4.8, count: 312 },
+    heritage: {
+      chineseName: "景德镇手工制瓷技艺",
+      pinyin: "Jǐngdézhèn shǒugōng zhìcí jìyì",
+      origin: "Jingdezhen, Jiangxi",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Jingdezhen has made porcelain for more than a thousand years and supplied the imperial court for centuries. A single piece passes through dozens of hands, from clay preparation to throwing, painting and firing.",
+    },
     featured: true,
   },
   {
-    id: "hp-002",
-    slug: "ceramic-pour-over-set",
-    name: "Ceramic Pour-Over Set",
-    category: "kitchen",
-    price: 5400,
-    shortDescription: "Hand-glazed dripper and carafe for a slower morning.",
+    id: "lh-005",
+    slug: "longquan-celadon-tea-bowl",
+    name: "Longquan Celadon Tea Bowl",
+    category: "ceramics",
+    price: 8800,
+    shortDescription: "A thick, jade-green glaze from the kilns of Longquan.",
     description:
-      "A hand-glazed stoneware dripper paired with a heat-resistant glass carafe. The spiral ribs inside the dripper keep the filter from sticking, for an even extraction and a cleaner cup.",
-    features: [
-      "Hand-glazed stoneware dripper",
-      "20 oz borosilicate glass carafe",
-      "Fits standard #2 cone filters",
-      "Dishwasher safe",
-    ],
-    images: ["/images/products/ceramic-pour-over-set-1.svg", "/images/products/ceramic-pour-over-set-2.svg"],
+      "Longquan potters apply glaze in several layers to build its depth, then fire the bowl in a reducing kiln to bring out the soft green of jade. Look closely and you'll see light pooling in the glaze where it gathers at the foot.",
+    features: ["Stoneware with celadon glaze", "4.7\" (12 cm) diameter", "Hand wash recommended"],
+    images: ["/images/products/longquan-celadon-tea-bowl-1.svg", "/images/products/longquan-celadon-tea-bowl-2.svg"],
     variants: [
-      { id: "speckled-white", name: "Speckled White" },
-      { id: "matte-black", name: "Matte Black" },
+      { id: "plum-green", name: "Plum green (梅子青)" },
+      { id: "powder-blue", name: "Powder blue (粉青)" },
     ],
-    rating: { average: 4.9, count: 188 },
+    heritage: {
+      chineseName: "龙泉青瓷传统烧制技艺",
+      pinyin: "Lóngquán qīngcí",
+      origin: "Longquan, Zhejiang",
+      listing: "UNESCO Representative List of the Intangible Cultural Heritage of Humanity (2009)",
+      story:
+        "Celadon has been fired in Longquan for over a thousand years. In 2009 it became the first ceramic tradition inscribed on UNESCO's Representative List of Intangible Cultural Heritage.",
+    },
     featured: true,
   },
   {
-    id: "hp-003",
-    slug: "full-grain-leather-wallet",
-    name: "Full-Grain Leather Card Wallet",
-    category: "carry",
-    price: 4500,
-    shortDescription: "Slim, hand-stitched, and built to develop a rich patina.",
+    id: "lh-006",
+    slug: "jian-ware-tenmoku-tea-bowl",
+    name: "Jian Ware Tea Bowl",
+    category: "ceramics",
+    price: 12800,
+    shortDescription: "Iron-rich glaze that blooms into hare's fur or oil-spot patterns in the kiln.",
     description:
-      "Cut from vegetable-tanned full-grain leather and hand-stitched with waxed thread. Holds 4–8 cards plus folded bills in a profile slim enough for your front pocket.",
-    features: [
-      "Vegetable-tanned full-grain leather",
-      "Holds 4–8 cards + cash",
-      "RFID-blocking liner",
-      '4.1" × 3" (10.4 × 7.6 cm)',
-    ],
-    images: ["/images/products/full-grain-leather-wallet-1.svg", "/images/products/full-grain-leather-wallet-2.svg"],
+      "Jian ware is made from iron-rich local clay and glaze. In the heat of the kiln, the iron rises through the glaze and crystallizes into fine streaks (hare's fur) or silvery droplets (oil spot). The patterns can't be painted on: every bowl comes out of the kiln different.",
+    features: ["Iron-rich stoneware and glaze", "Approx. 3.9\" (10 cm) diameter, 5 oz (150 ml)", "Hand wash only"],
+    images: ["/images/products/jian-ware-tenmoku-tea-bowl-1.svg", "/images/products/jian-ware-tenmoku-tea-bowl-2.svg"],
     variants: [
-      { id: "tan", name: "Tan" },
-      { id: "brown", name: "Brown" },
-      { id: "black", name: "Black" },
+      { id: "hares-fur", name: "Hare's fur (兔毫)" },
+      { id: "oil-spot", name: "Oil spot (油滴)", price: 16800 },
     ],
-    badge: "New",
-    rating: { average: 4.7, count: 96 },
+    heritage: {
+      chineseName: "建窑建盏烧制技艺",
+      pinyin: "Jiànyáo jiànzhǎn",
+      origin: "Jianyang, Fujian",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Jian bowls were the favorite of Song dynasty tea masters, whose whisked tea looked best against a dark glaze. Monks carried them to Japan, where they became known as tenmoku.",
+    },
+  },
+  {
+    id: "lh-007",
+    slug: "chinese-paper-cut-art",
+    name: "Hand-Cut Chinese Paper Art, Framed",
+    category: "paper",
+    price: 4900,
+    shortDescription: "Cut freehand from a single sheet of red xuan paper.",
+    description:
+      "Using only scissors and a carving knife, the artist cuts the whole design from one sheet of paper. Nothing is printed and nothing is glued together. The piece is mounted on cream card and framed, ready to give as a gift.",
+    features: ["Red xuan paper, cut by hand", '10" × 10" (25 × 25 cm) wooden frame', "Keep out of direct sunlight"],
+    images: ["/images/products/chinese-paper-cut-art-1.svg", "/images/products/chinese-paper-cut-art-2.svg"],
+    variants: [
+      { id: "peony", name: "Peony (富贵)" },
+      { id: "double-happiness", name: "Double Happiness (囍)" },
+      { id: "koi", name: "Koi (年年有余)" },
+    ],
+    badge: "Gift Idea",
+    heritage: {
+      chineseName: "中国剪纸",
+      pinyin: "Jiǎnzhǐ",
+      origin: "Practiced across China",
+      listing: "UNESCO Representative List of the Intangible Cultural Heritage of Humanity (2009)",
+      story:
+        "Paper-cuts decorate windows and doors for Spring Festival and weddings. Each motif carries a wish: peonies for prosperity, fish for abundance, the double-happiness character for a happy marriage.",
+    },
     featured: true,
   },
   {
-    id: "hp-004",
-    slug: "soy-candle-cedar",
-    name: "Cedar & Sea Salt Candle",
-    category: "home",
-    price: 3200,
-    shortDescription: "Hand-poured soy wax with a 50-hour clean burn.",
+    id: "lh-008",
+    slug: "fenshui-oil-paper-umbrella",
+    name: "Hand-Painted Oil-Paper Umbrella",
+    category: "paper",
+    price: 9800,
+    shortDescription: "Bamboo ribs, mulberry paper and tung oil, painted by hand.",
     description:
-      "Hand-poured in small batches with a natural soy wax blend and a cotton wick. Notes of Atlantic cedar, sea salt and a hint of bergamot — like an open window on the coast.",
+      "Made in Fenshui, Sichuan, through dozens of hand steps: splitting and drilling the bamboo ribs, stretching mulberry-bark paper over the frame, painting it, and sealing it with tung oil. It's beautiful hung on a wall and works in light rain too.",
     features: [
-      "Natural soy wax blend",
-      "50+ hour burn time",
-      "Lead-free cotton wick",
-      "Reusable amber glass vessel",
+      "Bamboo frame, mulberry paper, tung-oil finish",
+      '35" (90 cm) canopy diameter',
+      "Let dry open after use in rain",
     ],
-    images: ["/images/products/soy-candle-cedar-1.svg", "/images/products/soy-candle-cedar-2.svg"],
-    rating: { average: 4.8, count: 421 },
-    featured: true,
-  },
-  {
-    id: "hp-005",
-    slug: "acacia-serving-board",
-    name: "Acacia Serving Board",
-    category: "kitchen",
-    price: 3800,
-    shortDescription: "One solid piece of acacia, finished with food-safe oil.",
-    description:
-      "Carved from a single piece of sustainably harvested acacia wood and finished with food-safe mineral oil. Generous enough for a full cheese spread, handsome enough to leave on the counter.",
-    features: [
-      "Solid acacia wood",
-      '18" × 8" (46 × 20 cm)',
-      "Food-safe mineral oil finish",
-      "Hand wash only",
-    ],
-    images: ["/images/products/acacia-serving-board-1.svg", "/images/products/acacia-serving-board-2.svg"],
+    images: ["/images/products/fenshui-oil-paper-umbrella-1.svg", "/images/products/fenshui-oil-paper-umbrella-2.svg"],
     variants: [
-      { id: "medium", name: 'Medium (18")' },
-      { id: "large", name: 'Large (24")', price: 5200 },
+      { id: "plum-blossom", name: "Plum blossom" },
+      { id: "crane", name: "Cranes", inStock: false },
     ],
-    rating: { average: 4.6, count: 74 },
+    heritage: {
+      chineseName: "油纸伞制作技艺（分水油纸伞）",
+      pinyin: "Yóuzhǐ sǎn",
+      origin: "Fenshui, Luzhou, Sichuan",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "In Chinese, \"oil-paper\" (油纸) sounds like \"to have a child\" (有子), so the umbrellas were once part of a bride's dowry as a blessing for the family.",
+    },
   },
   {
-    id: "hp-006",
-    slug: "waxed-canvas-tote",
-    name: "Waxed Canvas Market Tote",
-    category: "carry",
-    price: 6800,
-    compareAtPrice: 7800,
-    shortDescription: "Weather-resistant canvas with leather handles.",
+    id: "lh-009",
+    slug: "beijing-cloisonne-vase",
+    name: "Beijing Cloisonné Vase",
+    category: "metalwork",
+    price: 16800,
+    shortDescription: "Copper wire and vitreous enamel, fired and polished by hand.",
     description:
-      "Heavyweight 18 oz waxed cotton canvas that shrugs off light rain and wears in beautifully. Reinforced leather handles, an interior zip pocket, and room for a full grocery run.",
-    features: [
-      "18 oz waxed cotton canvas",
-      "Full-grain leather handles",
-      "Interior zip pocket",
-      '16" × 14" × 6" (41 × 36 × 15 cm)',
-    ],
-    images: ["/images/products/waxed-canvas-tote-1.svg", "/images/products/waxed-canvas-tote-2.svg"],
+      "Fine copper wire is bent by hand and soldered onto the vase to outline each flower. The spaces are filled with colored enamel, fired, refilled and fired again, then polished smooth and gilded. A small vase like this goes through more than a hundred steps.",
+    features: ['Copper body, enamel, gilt rim', '8" (20 cm) tall', "Decorative; not for water"],
+    images: ["/images/products/beijing-cloisonne-vase-1.svg", "/images/products/beijing-cloisonne-vase-2.svg"],
+    heritage: {
+      chineseName: "景泰蓝制作技艺",
+      pinyin: "Jǐngtàilán",
+      origin: "Beijing",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Cloisonné flourished in Beijing under the Ming Jingtai emperor, whose name it still carries. Its signature turquoise blue has been an imperial favorite for six hundred years.",
+    },
+  },
+  {
+    id: "lh-010",
+    slug: "cloisonne-bangle",
+    name: "Cloisonné Enamel Bangle",
+    category: "metalwork",
+    price: 7200,
+    shortDescription: "A wearable piece of Beijing cloisonné.",
+    description:
+      "Made with the same wire-and-enamel technique as the imperial vases, scaled down to wear every day. The enamel is fired hard and polished, so the colors stay bright for years.",
+    features: ["Copper, enamel, gold-tone finish", '2.5" (64 mm) inner diameter', "Avoid knocks on hard surfaces"],
+    images: ["/images/products/cloisonne-bangle-1.svg", "/images/products/cloisonne-bangle-2.svg"],
     variants: [
-      { id: "olive", name: "Olive" },
-      { id: "navy", name: "Navy" },
-      { id: "khaki", name: "Khaki", inStock: false },
+      { id: "turquoise", name: "Turquoise" },
+      { id: "cinnabar", name: "Cinnabar red" },
     ],
-    badge: "Sale",
-    rating: { average: 4.7, count: 143 },
-  },
-  {
-    id: "hp-007",
-    slug: "stoneware-mug-set",
-    name: "Stoneware Mug Set of 2",
-    category: "kitchen",
-    price: 3600,
-    shortDescription: "Weighty, reactive-glaze mugs that feel great in hand.",
-    description:
-      "A pair of 12 oz stoneware mugs with a reactive glaze, so no two are exactly alike. A wide handle and a satisfying weight make them the mug you'll reach for first.",
-    features: ["Set of 2 · 12 oz each", "Reactive glaze, each unique", "Microwave & dishwasher safe"],
-    images: ["/images/products/stoneware-mug-set-1.svg", "/images/products/stoneware-mug-set-2.svg"],
-    rating: { average: 4.9, count: 257 },
-  },
-  {
-    id: "hp-008",
-    slug: "brass-key-ring",
-    name: "Solid Brass Key Ring",
-    category: "carry",
-    price: 2200,
-    shortDescription: "Machined solid brass with a quick-release clip.",
-    description:
-      "Machined from solid brass with a quick-release clip so you can split your car key from the rest. It'll darken to a warm patina over time — or polish it back to a shine.",
-    features: ["Solid machined brass", "Quick-release clip", "Lifetime guarantee"],
-    images: ["/images/products/brass-key-ring-1.svg", "/images/products/brass-key-ring-2.svg"],
-    rating: { average: 4.6, count: 58 },
+    heritage: {
+      chineseName: "景泰蓝制作技艺",
+      pinyin: "Jǐngtàilán",
+      origin: "Beijing",
+      listing: "National Intangible Cultural Heritage of China",
+      story:
+        "Cloisonné flourished in Beijing under the Ming Jingtai emperor, whose name it still carries.",
+    },
   },
 ];
 

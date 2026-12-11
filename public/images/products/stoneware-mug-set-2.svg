@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8e6e3"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-<rect width="800" height="800" fill="url(#g)"/>
-<ellipse cx="400" cy="610" rx="260" ry="26" fill="#000" fill-opacity=".06"/>
-<g transform="translate(400 400) scale(1.18) rotate(-6) translate(-400 -400)"><rect x="210" y="320" width="170" height="210" rx="24" fill="#6f7d86"/><path d="M380 370c55 0 55 110 0 110" stroke="#6f7d86" stroke-width="20" fill="none"/><rect x="430" y="300" width="170" height="230" rx="24" fill="#6f7d86" fill-opacity=".75"/><path d="M600 360c55 0 55 110 0 110" stroke="#6f7d86" stroke-opacity=".75" stroke-width="20" fill="none"/></g>
-<text x="400" y="740" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#000" fill-opacity=".25">PLACEHOLDER IMAGE</text>
-</svg>

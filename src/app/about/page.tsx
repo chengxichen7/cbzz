@@ -4,8 +4,8 @@ import Link from "next/link";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Our Story",
-  description: `Why we started ${site.name} and how we make our products.`,
+  title: "Our Artisans",
+  description: `How ${site.name} works with heritage artisans across China.`,
   alternates: { canonical: "/about" },
 };
 
@@ -14,9 +14,9 @@ export default function AboutPage() {
   return (
     <>
       <section className="container-page py-16 text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Our story</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted">Our artisans</p>
         <h1 className="mx-auto mt-4 max-w-3xl font-serif text-4xl font-semibold md:text-6xl">
-          We believe the things you use every day should be made well.
+          Every piece carries centuries of skill, and the hands that keep it alive.
         </h1>
       </section>
       <div className="container-page">
@@ -27,16 +27,16 @@ export default function AboutPage() {
       <section className="container-page grid gap-12 py-20 md:grid-cols-3">
         {[
           {
-            title: "Thoughtful materials",
-            body: "Linen, stoneware, full-grain leather, solid wood. We choose materials that age gracefully and can be repaired, not replaced.",
+            title: "Living heritage",
+            body: "We only carry crafts recognized as intangible cultural heritage, from Suzhou embroidery to Longquan celadon, each with a story worth telling.",
           },
           {
-            title: "Small workshops",
-            body: "We partner with family-run makers who share our obsession with detail, and we visit every one of them.",
+            title: "Direct from the workshop",
+            body: "We visit and buy directly from the family workshops and artisans who make each piece, with no middlemen in between.",
           },
           {
-            title: "Direct to you",
-            body: "Selling online, without wholesalers or stores, lets us put more into the product and less into the markup.",
+            title: "Fair to the makers",
+            body: "We pay fair prices up front, so masters can afford to take on apprentices and keep the craft going.",
           },
         ].map((b) => (
           <div key={b.title}>
