@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-sand: #efe8dc;
+  --color-stone: #d9cfbf;
+  --color-ink: #1f1d1a;
+  --color-muted: #6b645a;
+  --color-brand: #3f5543;
+  --color-brand-dark: #2f4133;
+  --color-accent: #b5653b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.85rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 150ms, color 150ms, opacity 150ms;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-brand);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-brand-dark);
+}
+.btn-outline {
+  border: 1px solid var(--color-ink);
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: white;
+}
+
+.prose-policy h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.prose-policy p,
+.prose-policy li {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+.prose-policy ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-block: 0.5rem;
+}
+.prose-policy p + p {
+  margin-top: 0.75rem;
+}
