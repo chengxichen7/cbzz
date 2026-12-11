@@ -9,8 +9,8 @@
   --color-brand: #1f3a5f;
   --color-brand-dark: #152a46;
   --color-accent: #a8322d;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
 }
 
 html {
